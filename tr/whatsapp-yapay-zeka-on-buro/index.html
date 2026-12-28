@@ -97,6 +97,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Geist:wght@300;400;500&family=Geist+Mono:wght@400&display=swap" />
     <link rel="stylesheet" href="/site.css" />
     <link rel="stylesheet" href="/article.css" />
+    <link rel="stylesheet" href="/nav.css?v=1" />
   </head>
   <body>
     <svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false">
@@ -112,24 +113,25 @@
     <a class="x-skip" href="#main">İçeriğe geç</a>
     <div class="page" id="top">
       <header class="x-top is-solid" id="x-top">
-        <a class="x-brand" href="/" aria-label="ASAMENTIS ana sayfa">
+        <a class="x-brand" href="/?lang=tr" aria-label="ASAMENTIS ana sayfa">
           <svg class="x-mono" aria-hidden="true" focusable="false"><use href="#x-monogram" /></svg>
           <span class="x-mark" aria-hidden="true">Asamentis</span>
         </a>
         <div class="x-top__end">
-          <nav aria-label="Ana menü">
-            <a href="/#disciplines">Uzmanlıklar</a>
-            <a href="#fiyat">Fiyatlar</a>
-            <a href="/whatsapp-ai-front-desk/" lang="en" hreflang="en">EN</a>
+          <nav class="x-nav" aria-label="Ana menü">
+            <a href="/?lang=tr#services">Hizmetler</a>
             <a href="#iletisim">İletişim</a>
           </nav>
+          <div class="x-lang" role="group" aria-label="Dil">
+            <a class="x-lang__btn" href="/whatsapp-ai-front-desk/" lang="en" hreflang="en" aria-label="English">EN</a><span class="x-lang__sep" aria-hidden="true">/</span><a class="x-lang__btn" href="#top" lang="tr" aria-label="Türkçe" aria-current="true">TR</a>
+          </div>
         </div>
       </header>
       <main class="main" id="main">
 
         <section class="x-svc-hero">
           <div class="x-wrap">
-            <p class="x-crumbs"><a href="/">Asamentis</a> &nbsp;/&nbsp; WhatsApp ön büro</p>
+            <p class="x-crumbs"><a href="/?lang=tr">Asamentis</a> &nbsp;/&nbsp; <a href="/?lang=tr#services">Hizmetler</a> &nbsp;/&nbsp; WhatsApp ön büro</p>
             <p class="x-kicker" style="margin-top:18px">Klinikler, salonlar ve ajanslar için</p>
             <h1>Hiç uyumayan bir <em>WhatsApp ön büro.</em></h1>
             <p class="x-lede">WhatsApp’tan gelen mesajların çoğu aynı yirmi soru: fiyatlar, çalışma saatleri, adres, perşembe günü boş saat olup olmadığı. Kendi WhatsApp Business numaranıza bir asistan kuruyoruz. Bu soruları sizin onayladığınız bilgilerle günün her saati yanıtlıyor, yeni talepleri ve randevu isteklerini not alıyor, geri kalanını ekibinizden birine aktarıyor.</p>
@@ -220,7 +222,7 @@
           <div class="x-wrap x-prose">
             <p class="x-label"><span>VI</span> ASAMENTIS’ten</p>
             <ul class="x-related">
-              <li><a href="/#disciplines">Tüm uzmanlık alanlarımız <span>Ana sayfa&nbsp;↗</span></a></li>
+              <li><a href="/?lang=tr#services">Tüm hizmetlerimiz <span>Ana sayfa&nbsp;↗</span></a></li>
               <li><a href="/whatsapp-ai-front-desk/" lang="en" hreflang="en">This page in English <span>EN&nbsp;↗</span></a></li>
             </ul>
           </div>
@@ -245,7 +247,8 @@
               <p class="x-foot__line">Akılla tasarlanmış yazılım.</p>
             </div>
             <nav aria-label="Alt menü">
-              <a href="/">Ana sayfa</a>
+              <a href="/?lang=tr">Ana sayfa</a>
+              <a href="/?lang=tr#services">Hizmetler</a>
               <a href="/tr/whatsapp-yapay-zeka-on-buro/">WhatsApp ön büro</a>
               <a href="/whatsapp-ai-front-desk/" lang="en">English</a>
               <a href="#iletisim">İletişim</a>

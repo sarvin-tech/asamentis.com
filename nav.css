@@ -1,0 +1,54 @@
+/* Shared site header: logo to home, Services, Contact, EN / TR. Same on every page. */
+.x-top nav.x-nav { display: flex; align-items: center; gap: clamp(18px, 3vw, 40px); }
+.x-top nav.x-nav a { display: inline-flex; white-space: nowrap; }
+.x-lang a.x-lang__btn { text-decoration: none; }
+.x-lang .x-lang__btn[aria-current="true"] { color: var(--x-gold); cursor: default; }
+@media (max-width: 899px) {
+  .x-top nav.x-nav a.x-nav__more { display: none; }
+}
+@media (max-width: 599px) {
+  .x-top { gap: 12px; }
+  .x-top .x-brand .x-mark { display: none; }
+  .x-top__end { gap: 14px; }
+  .x-top nav.x-nav { display: flex; gap: 16px; }
+  .x-top nav.x-nav a { letter-spacing: 0.14em; }
+  .x-top .x-lang__btn { min-width: 36px; }
+}
+@media (max-width: 379px) {
+  .x-top nav.x-nav { gap: 12px; }
+  .x-top nav.x-nav a { letter-spacing: 0.1em; }
+  .x-top .x-lang .x-lang__btn[aria-pressed="true"],
+  .x-top .x-lang .x-lang__btn[aria-current="true"],
+  .x-top .x-lang .x-lang__sep { display: none; }
+}
+
+/* Home: services, one card per service */
+.x-svc-grid { list-style: none; margin: clamp(48px, 6vw, 80px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--stroke-primary); border-bottom: 1px solid var(--stroke-primary); }
+.x-svc-card { display: flex; flex-direction: column; gap: 16px; padding: clamp(32px, 3.4vw, 44px) clamp(22px, 2.6vw, 36px) clamp(32px, 3.4vw, 44px) 0; }
+.x-svc-card + .x-svc-card { padding-left: clamp(22px, 2.6vw, 36px); border-left: 1px solid var(--stroke-secondary); }
+.x-svc-card__for { font: var(--weight-regular) var(--size-caption)/1.5 var(--sans); letter-spacing: 0.2em; text-transform: uppercase; color: var(--x-gold); }
+.x-svc-card h3 { font: 400 clamp(28px, 2.6vw, 36px)/1.1 var(--serif); color: var(--text-primary); }
+.x-svc-card p.x-svc-card__text { color: var(--text-secondary); font: 300 var(--size-body)/1.65 var(--sans); }
+.x-svc-card__price { font: 300 clamp(20px, 1.8vw, 24px)/1.3 var(--serif); color: var(--text-primary); }
+.x-svc-card__price span { display: block; font: var(--weight-regular) var(--size-caption)/1.5 var(--sans); letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 4px; }
+.x-svc-card__links { list-style: none; margin: auto 0 0; padding: 8px 0 0; display: grid; gap: 0; border-top: 1px solid var(--stroke-secondary); }
+.x-svc-card__links a { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 48px; padding: 6px 0; border-bottom: 1px solid var(--stroke-secondary); color: var(--text-primary); text-decoration: none; font: 300 var(--size-body)/1.4 var(--sans); transition: color 0.6s var(--x-ease); }
+.x-svc-card__links li:last-child a { border-bottom: 0; }
+.x-svc-card__links a .x-arrow { color: var(--x-gold); flex: none; }
+.x-svc-card__links a.is-main { color: var(--x-gold); font-weight: var(--weight-regular); }
+.x-svc-card__links a:hover { color: var(--x-gold); }
+@media (max-width: 999px) {
+  .x-svc-grid { grid-template-columns: minmax(0, 1fr); }
+  .x-svc-card { padding-right: 0; }
+  .x-svc-card + .x-svc-card { padding-left: 0; border-left: 0; border-top: 1px solid var(--stroke-secondary); }
+}
+.x-svc-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: end; }
+.x-svc-head p { max-width: 34ch; color: var(--text-secondary); font: 300 var(--size-prose)/1.6 var(--sans); text-align: right; }
+@media (max-width: 899px) { .x-svc-head { grid-template-columns: minmax(0, 1fr); } .x-svc-head p { text-align: left; } }
+
+/* Service pages: a pointer to the related free tool */
+.x-pointer { margin-top: 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; padding: 18px 22px; border: 1px solid var(--stroke-primary); background: rgb(214 189 138 / 0.05); max-width: 70ch; }
+.x-pointer p { color: var(--text-secondary); font: 300 var(--size-body)/1.6 var(--sans); flex: 1 1 260px; }
+.x-pointer p strong { color: var(--text-primary); font-weight: 400; }
+.x-pointer a { display: inline-flex; align-items: center; min-height: var(--tap); color: var(--x-gold); text-decoration: none; font: var(--weight-regular) var(--size-caption)/1 var(--sans); letter-spacing: 0.2em; text-transform: uppercase; white-space: nowrap; }
+.x-pointer a:hover { text-decoration: underline; text-underline-offset: 4px; }

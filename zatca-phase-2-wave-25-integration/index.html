@@ -78,6 +78,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Geist:wght@300;400;500&family=Geist+Mono:wght@400&display=swap" />
     <link rel="stylesheet" href="/site.css" />
     <link rel="stylesheet" href="/article.css" />
+    <link rel="stylesheet" href="/nav.css?v=1" />
   </head>
   <body>
     <svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false">
@@ -98,19 +99,20 @@
           <span class="x-mark" aria-hidden="true">Asamentis</span>
         </a>
         <div class="x-top__end">
-          <nav aria-label="Primary">
-            <a href="/#disciplines">Disciplines</a>
-            <a href="/#method">Method</a>
-            <a href="/#work">Work</a>
+          <nav class="x-nav" aria-label="Primary">
+            <a href="/#services">Services</a>
             <a href="#contact">Contact</a>
           </nav>
+          <div class="x-lang" role="group" aria-label="Language">
+            <a class="x-lang__btn" href="#top" lang="en" aria-label="English" aria-current="true">EN</a><span class="x-lang__sep" aria-hidden="true">/</span><a class="x-lang__btn" href="/?lang=tr" lang="tr" hreflang="tr" aria-label="Türkçe ana sayfa">TR</a>
+          </div>
         </div>
       </header>
       <main class="main" id="main">
 
         <section class="x-svc-hero">
           <div class="x-wrap">
-            <p class="x-crumbs"><a href="/">Asamentis</a> &nbsp;/&nbsp; Saudi e-invoicing</p>
+            <p class="x-crumbs"><a href="/">Asamentis</a> &nbsp;/&nbsp; <a href="/#services">Services</a> &nbsp;/&nbsp; Saudi e-invoicing</p>
             <p class="x-kicker" style="margin-top:18px">For accountants with Wave 25 clients</p>
             <h1>ZATCA Phase 2 integration, <em>done quietly for your clients.</em></h1>
             <p class="x-lede">Wave 25 brings much smaller businesses into the Integration Phase. Many of them run simple invoicing tools that were never built to talk to Fatoora. You keep the client; we do the technical work of connecting their invoicing to ZATCA and proving it works.</p>
@@ -122,6 +124,10 @@
             <div class="x-actions">
               <a class="x-btn" href="mailto:hello@asamentis.com?subject=ZATCA%20Wave%2025%20integration">Ask about a client</a>
               <a class="x-cta-link" href="#scope">What is included <span class="x-arrow" aria-hidden="true">&nbsp;↓</span></a>
+            </div>
+            <div class="x-pointer">
+              <p><strong>Not sure where a client stands?</strong> Run our free e-invoice readiness check on one sample invoice first. It lists the key ZATCA Phase 2 fields that are present, missing or malformed.</p>
+              <a href="/e-invoice-readiness-check/">Run the free check&nbsp;→</a>
             </div>
           </div>
         </section>
@@ -189,8 +195,8 @@
             <p class="x-label"><span>V</span> Also for accountants</p>
             <ul class="x-related">
               <li><a href="/e-invoice-readiness-check/">Free e-invoice readiness check (ZATCA Phase 2 and PINT AE), runs in your browser <span>Try&nbsp;↗</span></a></li>
-              <li><a href="/uae-e-invoicing-readiness-check/">UAE e-invoicing (PINT AE) readiness check, $290 <span>Read&nbsp;↗</span></a></li>
-              <li><a href="/#disciplines">All ASAMENTIS disciplines <span>Home&nbsp;↗</span></a></li>
+              <li><a href="/uae-e-invoicing-readiness-check/">UAE e-invoicing (PINT AE) written review and connector, from $290 <span>Read&nbsp;↗</span></a></li>
+              <li><a href="/#services">All ASAMENTIS services <span>Home&nbsp;↗</span></a></li>
             </ul>
           </div>
         </section>
@@ -215,11 +221,14 @@
             </div>
             <nav aria-label="Footer">
               <a href="/">Home</a>
+              <a href="/#services">Services</a>
+              <a href="/whatsapp-ai-front-desk/">WhatsApp front desk</a>
               <a href="/e-invoice-readiness-check/">E-invoice check</a>
-              <a href="/uae-e-invoicing-readiness-check/">UAE e-invoicing check</a>
-              <a href="/zatca-phase-2-wave-25-integration/">ZATCA Wave 25</a>
+              <a href="/zatca-phase-2-wave-25-integration/">ZATCA Phase 2 connector</a>
+              <a href="/uae-e-invoicing-readiness-check/">UAE e-invoicing review</a>
               <a href="/eu-ai-act-article-50-marking/">AI Act Art. 50 marking</a>
-              <a href="/#contact">Contact</a>
+              <a href="/tr/whatsapp-yapay-zeka-on-buro/" lang="tr">Türkçe</a>
+              <a href="#contact">Contact</a>
             </nav>
           </div>
           <div class="x-foot__base">

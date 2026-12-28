@@ -529,12 +529,15 @@
         .x-rail::after { transform: none !important; }
       }
     </style>
+    <link rel="stylesheet" href="/nav.css?v=1" />
     <script>
       /* Designed & engineered in-house by Sarvin Behyad — https://sarvinbehyad.com */
       document.documentElement.classList.add("x-js");
       (function () {
         var lang = null;
-        try { lang = sessionStorage.getItem("x-lang"); } catch (e) {}
+        var m = /[?&]lang=(en|tr)\b/.exec(location.search);
+        if (m) { lang = m[1]; try { sessionStorage.setItem("x-lang", lang); } catch (e) {} }
+        if (!lang) { try { lang = sessionStorage.getItem("x-lang"); } catch (e) {} }
         if (lang !== "en" && lang !== "tr") {
           var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
           lang = String(list[0] || "").toLowerCase().indexOf("tr") === 0 ? "tr" : "en";
@@ -554,7 +557,7 @@
         </g>
       </symbol>
     </svg>
-    <a class="x-skip" href="#disciplines" data-i18n="skip">Skip to content</a>
+    <a class="x-skip" href="#services" data-i18n="skip">Skip to content</a>
     <div class="page" id="top">
       <header class="x-top" id="x-top">
         <a class="x-brand" href="#top" aria-label="ASAMENTIS, back to top" data-i18n-aria="brandAria">
@@ -562,11 +565,10 @@
           <span class="x-mark" aria-hidden="true">Asamentis</span>
         </a>
         <div class="x-top__end">
-          <nav aria-label="Primary" data-i18n-aria="navAria">
-            <a href="#disciplines" data-i18n="navDisc">Disciplines</a>
-            <a href="#method" data-i18n="navMethod">Method</a>
-            <a href="#work" data-i18n="navWork">Work</a>
-            <a href="/whatsapp-ai-front-desk/" data-i18n="navDesk">WhatsApp desk</a>
+          <nav class="x-nav" aria-label="Primary" data-i18n-aria="navAria">
+            <a href="#services" data-i18n="navServices">Services</a>
+            <a class="x-nav__more" href="#method" data-i18n="navMethod">Method</a>
+            <a class="x-nav__more" href="#work" data-i18n="navWork">Work</a>
             <a href="#contact" data-i18n="navContact">Contact</a>
           </nav>
           <div class="x-lang" role="group" aria-label="Language" data-i18n-aria="langAria">
@@ -588,11 +590,56 @@
           <p class="x-hero__sub" data-i18n="sub">A boutique software house building systems that must not fail — from first architecture to the day they run on their own.</p>
           <div class="x-actions">
             <a class="x-btn" href="mailto:hello@asamentis.com" data-i18n="cta">Begin a conversation</a>
-            <a class="x-cta-link" href="#disciplines" data-i18n="ctaDisc">Our disciplines <span class="x-arrow" aria-hidden="true">&nbsp;↓</span></a>
+            <a class="x-cta-link" href="#services" data-i18n="ctaDisc">Our services <span class="x-arrow" aria-hidden="true">&nbsp;↓</span></a>
           </div>
         </div>
         <span class="x-scroll" aria-hidden="true"></span>
       </section>
+
+        <section class="x-sec" id="services" data-nav="Services">
+          <div class="x-wrap">
+            <div class="x-svc-head">
+              <div>
+                <p class="x-label x-r" data-i18n="l0"><span>I</span> Services</p>
+                <h2 class="x-h2 x-r" data-d="1" data-i18n="h2s">Three services, <em>fixed prices.</em></h2>
+              </div>
+              <p class="x-r" data-d="2" data-i18n="sp">Each one is scoped and priced in writing before work starts. Choose one to see what is included.</p>
+            </div>
+            <ul class="x-svc-grid">
+              <li class="x-svc-card x-r">
+                <p class="x-svc-card__for" data-i18n="s1for">Clinics, salons &amp; agencies</p>
+                <h3 data-i18n="s1h">WhatsApp AI front desk</h3>
+                <p class="x-svc-card__text" data-i18n="s1p">An assistant on your own WhatsApp Business number. It answers common questions at any hour from facts you approve, takes booking requests and passes the rest to your team.</p>
+                <p class="x-svc-card__price" data-i18n="s1price"><span>30-day pilot</span>$390</p>
+                <ul class="x-svc-card__links">
+                  <li><a class="is-main" href="/whatsapp-ai-front-desk/" data-href-tr="/tr/whatsapp-yapay-zeka-on-buro/"><span data-i18n="s1go">View the service</span><span class="x-arrow" aria-hidden="true">→</span></a></li>
+                  <li><a href="https://whatsapp-front-desk-sigma.vercel.app" target="_blank" rel="noopener"><span data-i18n="s1demo">Try the live demo</span><span class="x-arrow" aria-hidden="true">↗</span></a></li>
+                </ul>
+              </li>
+              <li class="x-svc-card x-r" data-d="1">
+                <p class="x-svc-card__for" data-i18n="s2for">Accounting &amp; tax firms · white-label</p>
+                <h3 data-i18n="s2h">Gulf e-invoicing</h3>
+                <p class="x-svc-card__text" data-i18n="s2p">Saudi ZATCA Phase 2 and UAE PINT AE. Check a sample invoice free in your browser, then we close the gaps and connect your client&rsquo;s system.</p>
+                <p class="x-svc-card__price" data-i18n="s2price"><span>Readiness check · connector</span>Free · from $950</p>
+                <ul class="x-svc-card__links">
+                  <li><a class="is-main" href="/e-invoice-readiness-check/"><span data-i18n="s2go">Free readiness check</span><span class="x-arrow" aria-hidden="true">→</span></a></li>
+                  <li><a href="/zatca-phase-2-wave-25-integration/"><span data-i18n="s2zatca">ZATCA Phase 2 connector</span><span class="x-arrow" aria-hidden="true">→</span></a></li>
+                  <li><a href="/uae-e-invoicing-readiness-check/"><span data-i18n="s2uae">UAE written review &amp; connector</span><span class="x-arrow" aria-hidden="true">→</span></a></li>
+                </ul>
+              </li>
+              <li class="x-svc-card x-r" data-d="2">
+                <p class="x-svc-card__for" data-i18n="s3for">AI products &amp; compliance consultants</p>
+                <h3 data-i18n="s3h">EU AI Act Article 50 marking</h3>
+                <p class="x-svc-card__text" data-i18n="s3p">We build the notice that people are talking to an AI system, and machine-readable marks on generated content, into one AI product, with tests.</p>
+                <p class="x-svc-card__price" data-i18n="s3price"><span>Fixed price per product</span>€1,290</p>
+                <ul class="x-svc-card__links">
+                  <li><a class="is-main" href="/eu-ai-act-article-50-marking/"><span data-i18n="s3go">View the service</span><span class="x-arrow" aria-hidden="true">→</span></a></li>
+                  <li><a href="https://art50-marking-demo.vercel.app/" target="_blank" rel="noopener"><span data-i18n="s3demo">Try the live demo</span><span class="x-arrow" aria-hidden="true">↗</span></a></li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+        </section>
 
         <section class="x-name x-wrap" aria-label="The name" data-i18n-aria="nameAria">
           <p class="x-name__word x-r" aria-hidden="true">mentis</p>
@@ -603,7 +650,7 @@
         <section class="x-sec" id="disciplines" data-nav="Disciplines">
           <div class="x-wrap x-split">
             <div class="x-split__side">
-              <p class="x-label x-r" data-i18n="l1"><span>I</span> Disciplines</p>
+              <p class="x-label x-r" data-i18n="l1"><span>II</span> Disciplines</p>
               <h2 class="x-h2 x-r" data-d="1" data-i18n="h2a">Four disciplines, <em>one standard.</em></h2>
               <p class="x-side-note x-r" data-d="2" data-i18n="note1">We design, build and rescue business software — and stay accountable for how it behaves in production.</p>
             </div>
@@ -617,14 +664,12 @@
                 <span class="x-numeral">ii.</span>
                 <h3 data-i18n="d2h">Intelligent automation</h3>
                 <p data-i18n="d2p">AI assistants, WhatsApp and Telegram workflows, and LLM integrations wired into real operations.</p>
-                <p class="x-svc-links"><a href="/whatsapp-ai-front-desk/" data-i18n="d2link">WhatsApp AI front desk →</a> <a href="/eu-ai-act-article-50-marking/">EU AI Act Article 50 marking build →</a></p>
               </li>
               <li class="x-r">
                 <span class="x-numeral">iii.</span>
                 <h3 data-i18n="d3h">E-invoicing &amp; compliance integrations</h3>
                 <p data-i18n="d3p">Connecting business and ERP systems to national e-invoicing frameworks in the Gulf — UAE PINT AE, Saudi ZATCA, Oman.</p>
                 <span class="x-tag" data-i18n="d3tag">White-label for accounting firms</span>
-                <p class="x-svc-links"><a href="/e-invoice-readiness-check/">Free e-invoice readiness check →</a> <a href="/uae-e-invoicing-readiness-check/">UAE readiness check →</a> <a href="/zatca-phase-2-wave-25-integration/">ZATCA Wave 25 help →</a></p>
               </li>
               <li class="x-r">
                 <span class="x-numeral">iv.</span>
@@ -639,7 +684,7 @@
           <div class="x-wrap">
             <div class="x-method-head">
               <div>
-                <p class="x-label x-r" data-i18n="l2"><span>II</span> How we work</p>
+                <p class="x-label x-r" data-i18n="l2"><span>III</span> How we work</p>
                 <h2 class="x-h2 x-r" data-d="1" data-i18n="h2b">A quiet, <em>exact</em> process.</h2>
               </div>
               <p class="x-r" data-d="2" data-i18n="mp">Fixed price before code. Progress you can test. A system that outlives our involvement.</p>
@@ -671,7 +716,7 @@
 
         <section class="x-sec" id="principles" data-nav="Principles">
           <div class="x-wrap">
-            <p class="x-label x-r" data-i18n="l3"><span>III</span> Principles</p>
+            <p class="x-label x-r" data-i18n="l3"><span>IV</span> Principles</p>
             <h2 class="x-h2 x-r" data-d="1" data-i18n="h2c">What we will <em>not</em> compromise.</h2>
             <div class="x-tenets">
               <div class="x-tenet x-r">
@@ -692,7 +737,7 @@
 
         <section class="x-sec" id="work" data-nav="Work">
           <div class="x-wrap">
-            <p class="x-label x-r" data-i18n="l4"><span>IV</span> Selected work</p>
+            <p class="x-label x-r" data-i18n="l4"><span>V</span> Selected work</p>
             <h2 class="x-h2 x-r" data-d="1" data-i18n="h2d">Built, shipped, <em>running.</em></h2>
             <ul class="x-ledger">
               <li class="x-r">
@@ -726,7 +771,7 @@
         <section class="x-sec" id="founder" data-nav="Founder">
           <div class="x-wrap x-founder">
             <div>
-              <p class="x-label x-r" data-i18n="l5"><span>V</span> Founder</p>
+              <p class="x-label x-r" data-i18n="l5"><span>VI</span> Founder</p>
               <h2 class="x-h2 x-r" data-d="1" data-i18n="h2e">One <em>accountable</em> hand.</h2>
             </div>
             <div>
@@ -740,7 +785,7 @@
 
         <section class="x-contact" id="contact" data-nav="Contact">
           <div class="x-wrap">
-            <p class="x-label x-r" data-i18n="l6"><span>VI</span> Contact</p>
+            <p class="x-label x-r" data-i18n="l6"><span>VII</span> Contact</p>
             <h2 class="x-h2 x-r" data-d="1" data-i18n="h2f">Tell us what <em>must work.</em></h2>
             <a class="x-email x-r" data-d="2" href="mailto:hello@asamentis.com">hello@asamentis.com</a>
             <p class="x-place x-r" data-d="3" data-i18n="place">Ankara, Türkiye · Serving clients worldwide</p>
@@ -757,17 +802,17 @@
               <p class="x-foot__line" data-i18n="footLine">Software, engineered with intent.</p>
             </div>
             <nav aria-label="Footer" data-i18n-aria="footNavAria">
+              <a href="#services" data-i18n="navServices">Services</a>
               <a href="#disciplines" data-i18n="navDisc">Disciplines</a>
               <a href="#method" data-i18n="navMethod">Method</a>
               <a href="#principles" data-i18n="navPrinciples">Principles</a>
               <a href="#work" data-i18n="navWork">Work</a>
               <a href="#founder" data-i18n="navFounder">Founder</a>
-              <a href="/whatsapp-ai-front-desk/">WhatsApp front desk</a>
-              <a href="/tr/whatsapp-yapay-zeka-on-buro/" lang="tr">WhatsApp ön büro (TR)</a>
-              <a href="/e-invoice-readiness-check/">E-invoice check</a>
-              <a href="/uae-e-invoicing-readiness-check/">UAE e-invoicing</a>
-              <a href="/zatca-phase-2-wave-25-integration/">ZATCA Wave 25</a>
-              <a href="/eu-ai-act-article-50-marking/">AI Act Art. 50</a>
+              <a href="/whatsapp-ai-front-desk/" data-href-tr="/tr/whatsapp-yapay-zeka-on-buro/" data-i18n="navDesk">WhatsApp front desk</a>
+              <a href="/e-invoice-readiness-check/" data-i18n="ftEinv">E-invoice check</a>
+              <a href="/zatca-phase-2-wave-25-integration/" data-i18n="ftZatca">ZATCA Phase 2 connector</a>
+              <a href="/uae-e-invoicing-readiness-check/" data-i18n="ftUae">UAE e-invoicing review</a>
+              <a href="/eu-ai-act-article-50-marking/" data-i18n="ftArt50">AI Act Art. 50</a>
               <a href="#contact" data-i18n="navContact">Contact</a>
             </nav>
           </div>
@@ -806,16 +851,42 @@
           navWork: "İşler",
           navFounder: "Kurucu",
           navContact: "İletişim",
+          navServices: "Hizmetler",
           navDesk: "WhatsApp ön büro",
-          d2link: "WhatsApp yapay zekâ ön büro →",
+          ftEinv: "E-fatura kontrolü",
+          ftUae: "BAE e-fatura incelemesi",
+          ftZatca: "ZATCA Faz 2 entegrasyonu",
+          ftArt50: "AI Act Madde 50",
+          l0: "<span>I</span> Hizmetler",
+          h2s: "Üç hizmet, <em>sabit fiyat.</em>",
+          sp: "Her birinin kapsamı ve fiyatı, iş başlamadan önce yazılı olarak netleşir. Neler dahil olduğunu görmek için birini seçin.",
+          s1for: "Klinikler, salonlar ve ajanslar",
+          s1h: "WhatsApp yapay zekâ ön büro",
+          s1p: "Kendi WhatsApp Business numaranızda çalışan bir asistan. Sık sorulan soruları onayladığınız bilgilerle günün her saati yanıtlar, randevu isteklerini alır, geri kalanını ekibinize aktarır.",
+          s1price: "<span>30 günlük pilot</span>390 $",
+          s1go: "Hizmeti inceleyin",
+          s1demo: "Canlı demoyu deneyin",
+          s2for: "Muhasebe ve vergi firmaları · white-label",
+          s2h: "Körfez e-fatura",
+          s2p: "Suudi Arabistan ZATCA Faz 2 ve BAE PINT AE. Örnek bir faturayı tarayıcınızda ücretsiz kontrol edin; eksikleri biz kapatır, müşterinizin sistemini bağlarız.",
+          s2price: "<span>Hazırlık kontrolü · bağlayıcı</span>Ücretsiz · 950 $’dan başlayan",
+          s2go: "Ücretsiz hazırlık kontrolü (EN)",
+          s2zatca: "ZATCA Faz 2 bağlayıcısı (EN)",
+          s2uae: "BAE yazılı inceleme ve bağlayıcı (EN)",
+          s3for: "Yapay zekâ ürünleri ve uyum danışmanları",
+          s3h: "AB Yapay Zekâ Yasası Madde 50 işaretleme",
+          s3p: "Kullanıcıya bir yapay zekâ sistemiyle konuştuğunu bildiren uyarıyı ve üretilen içerikteki makine tarafından okunabilir işaretleri, testleriyle birlikte tek bir yapay zekâ ürününe yerleştiriyoruz.",
+          s3price: "<span>Ürün başına sabit fiyat</span>1.290 €",
+          s3go: "Hizmeti inceleyin (EN)",
+          s3demo: "Canlı demoyu deneyin",
           kicker: "Butik yazılım evi · Ankara",
           h1: "<em>Akılla</em> tasarlanmış yazılım.",
           sub: "Hataya yer bırakmayan sistemler kuran butik bir yazılım evi — ilk mimari kararından, kendi başlarına çalıştıkları güne dek.",
           cta: "Bir görüşme başlatın",
-          ctaDisc: 'Uzmanlıklarımız <span class="x-arrow" aria-hidden="true">&nbsp;↓</span>',
+          ctaDisc: 'Hizmetlerimiz <span class="x-arrow" aria-hidden="true">&nbsp;↓</span>',
           nameAria: "İsmimiz",
           nameLine: "Latince <em>mentis</em>: zihne ait. Kurduğumuz her sistem titiz bir düşünceyle başlar.",
-          l1: "<span>I</span> Uzmanlıklar",
+          l1: "<span>II</span> Uzmanlıklar",
           h2a: "Dört uzmanlık, <em>tek standart.</em>",
           note1: "İş yazılımlarını tasarlar, geliştirir ve kurtarırız — canlı ortamdaki her davranışının sorumluluğunu da üstleniriz.",
           d1h: "Özel platformlar",
@@ -826,7 +897,7 @@
           d3p: "İşletme ve ERP sistemlerini Körfez’in ulusal e-fatura altyapılarına bağlıyoruz — BAE PINT AE, Suudi Arabistan ZATCA, Umman.",
           d3tag: "Muhasebe firmaları için white-label",
           d4p: "Yapay zekâyla üretilmiş ya da yarım kalmış uygulamalar için kurtarma: güvenlik denetimi, düzeltmeler ve canlıya geçiş.",
-          l2: "<span>II</span> Çalışma biçimimiz",
+          l2: "<span>III</span> Çalışma biçimimiz",
           h2b: "Sessiz, <em>titiz</em> bir süreç.",
           mp: "Koddan önce sabit fiyat. Test edebileceğiniz ilerleme. Bizden sonra da yaşayan bir sistem.",
           m1h: "Keşif",
@@ -837,7 +908,7 @@
           m3p: "Her hafta görüp test edebileceğiniz ilerleme.",
           m4h: "Teslim",
           m4p: "Dokümantasyon, testler ve bizsiz de çalışan bir sistem.",
-          l3: "<span>III</span> İlkeler",
+          l3: "<span>IV</span> İlkeler",
           h2c: "<em>Asla</em> ödün vermediklerimiz.",
           t1h: "Önce <em>güvenilirlik.</em>",
           t1p: "İdempotans, yeniden denemeler, kaybolan yanıtlardan sonra kurtarma, denetim kayıtları.",
@@ -845,17 +916,17 @@
           t2p: "Vaatler değil, gerçek uçtan uca testler.",
           t3h: "Her şey <em>yazılı.</em>",
           t3p: "Türkçe ve İngilizce; net ve asenkron iletişim.",
-          l4: "<span>IV</span> Öne çıkan işler",
+          l4: "<span>V</span> Öne çıkan işler",
           h2d: "Geliştirildi, yayında, <em>çalışıyor.</em>",
           w1: "Diş klinikleri için WhatsApp odaklı operasyon platformu.",
           w2: "Supabase, Firebase ve Next.js uygulamaları için açık kaynaklı güvenlik tarayıcısı.",
           w3: "Risk puanlamalı sözleşme analizi.",
           w3go: "Projeyi inceleyin",
-          l5: "<span>V</span> Kurucu",
+          l5: "<span>VI</span> Kurucu",
           h2e: "Tek elden, <em>tam</em> sorumluluk.",
           quote: "Kurucusu <em>Sarvin Behyad</em>; yaklaşık 10 yıldır yazılım geliştiren kıdemli bir full-stack mühendis.",
           meet: "Kurucuyla tanışın",
-          l6: "<span>VI</span> İletişim",
+          l6: "<span>VII</span> İletişim",
           h2f: "Kusursuz <em>çalışması gereken</em> işinizi anlatın.",
           place: "Ankara, Türkiye · Dünya genelinde, uzaktan",
           footLine: "Akılla tasarlanmış yazılım.",
@@ -869,6 +940,7 @@
         texts.forEach(function (el) { var k = el.getAttribute("data-i18n"); if (!(k in EN)) EN[k] = el.innerHTML; });
         arias.forEach(function (el) { var k = el.getAttribute("data-i18n-aria"); if (!(k in EN)) EN[k] = el.getAttribute("aria-label"); });
         var btns = [].slice.call(doc.querySelectorAll(".x-lang__btn"));
+        var hrefs = [].slice.call(doc.querySelectorAll("[data-href-tr]"));
 
         function apply(lang) {
           var dict = lang === "tr" ? TR : EN;
@@ -878,6 +950,7 @@
           texts.forEach(function (el) { var v = dict[el.getAttribute("data-i18n")]; if (v != null) el.innerHTML = v; });
           arias.forEach(function (el) { var v = dict[el.getAttribute("data-i18n-aria")]; if (v != null) el.setAttribute("aria-label", v); });
           btns.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-lang") === lang ? "true" : "false"); });
+          hrefs.forEach(function (a) { if (!a.hasAttribute("data-href-en")) a.setAttribute("data-href-en", a.getAttribute("href")); a.setAttribute("href", lang === "tr" ? a.getAttribute("data-href-tr") : a.getAttribute("data-href-en")); });
         }
 
         btns.forEach(function (b) {
