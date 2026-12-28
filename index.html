@@ -566,6 +566,7 @@
             <a href="#disciplines" data-i18n="navDisc">Disciplines</a>
             <a href="#method" data-i18n="navMethod">Method</a>
             <a href="#work" data-i18n="navWork">Work</a>
+            <a href="/whatsapp-ai-front-desk/" data-i18n="navDesk">WhatsApp desk</a>
             <a href="#contact" data-i18n="navContact">Contact</a>
           </nav>
           <div class="x-lang" role="group" aria-label="Language" data-i18n-aria="langAria">
@@ -616,7 +617,7 @@
                 <span class="x-numeral">ii.</span>
                 <h3 data-i18n="d2h">Intelligent automation</h3>
                 <p data-i18n="d2p">AI assistants, WhatsApp and Telegram workflows, and LLM integrations wired into real operations.</p>
-                <p class="x-svc-links"><a href="/eu-ai-act-article-50-marking/">EU AI Act Article 50 marking build →</a></p>
+                <p class="x-svc-links"><a href="/whatsapp-ai-front-desk/" data-i18n="d2link">WhatsApp AI front desk →</a> <a href="/eu-ai-act-article-50-marking/">EU AI Act Article 50 marking build →</a></p>
               </li>
               <li class="x-r">
                 <span class="x-numeral">iii.</span>
@@ -761,6 +762,8 @@
               <a href="#principles" data-i18n="navPrinciples">Principles</a>
               <a href="#work" data-i18n="navWork">Work</a>
               <a href="#founder" data-i18n="navFounder">Founder</a>
+              <a href="/whatsapp-ai-front-desk/">WhatsApp front desk</a>
+              <a href="/tr/whatsapp-yapay-zeka-on-buro/" lang="tr">WhatsApp ön büro (TR)</a>
               <a href="/uae-e-invoicing-readiness-check/">UAE e-invoicing</a>
               <a href="/zatca-phase-2-wave-25-integration/">ZATCA Wave 25</a>
               <a href="/eu-ai-act-article-50-marking/">AI Act Art. 50</a>
@@ -802,6 +805,8 @@
           navWork: "İşler",
           navFounder: "Kurucu",
           navContact: "İletişim",
+          navDesk: "WhatsApp ön büro",
+          d2link: "WhatsApp yapay zekâ ön büro →",
           kicker: "Butik yazılım evi · Ankara",
           h1: "<em>Akılla</em> tasarlanmış yazılım.",
           sub: "Hataya yer bırakmayan sistemler kuran butik bir yazılım evi — ilk mimari kararından, kendi başlarına çalıştıkları güne dek.",
@@ -907,7 +912,7 @@
 
         /* Active section in the header */
         var links = [].slice.call(doc.querySelectorAll(".x-top nav a"));
-        var targets = links.map(function (a) { return doc.querySelector(a.getAttribute("href")); });
+        var targets = links.map(function (a) { var h = a.getAttribute("href") || ""; return h.charAt(0) === "#" ? doc.querySelector(h) : null; });
         function setActive() {
           var mid = win.innerHeight * 0.4, active = -1;
           targets.forEach(function (t, i) { if (t && t.getBoundingClientRect().top < mid) active = i; });
