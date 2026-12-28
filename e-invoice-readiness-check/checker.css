@@ -110,6 +110,9 @@
 .ec-disclaimer { margin: 28px 0 0; padding-top: 14px; border-top: 1px solid var(--ec-line); font-size: 12.5px; color: var(--ec-ink-3); max-width: 100ch; }
 
 /* Page-level blocks around the tool */
+.x-prose.ec-wide { max-width: 1240px; }
+.x-prose.ec-wide > p, .x-prose.ec-wide > ul, .x-prose.ec-wide > h2, .x-prose.ec-wide > .x-note { max-width: 70ch; }
+.ec-report { scroll-margin-top: 96px; }
 .ec-scope { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 3vw, 40px); }
 .ec-scope h3 { margin-top: 0; }
 .x-prose .ec-src { list-style: none; padding: 0; margin: 0; }

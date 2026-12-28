@@ -39,11 +39,20 @@
       var doc = new DOMParser().parseFromString(text, 'application/xml');
       var err = doc.getElementsByTagNameNS('*', 'parsererror');
       if (err.length || !doc.documentElement || doc.documentElement.localName === 'parsererror') {
-        var t = (err[0] ? err[0].textContent : '') || 'parser error';
-        return { error: t.replace(/\s+/g, ' ').trim().slice(0, 200) };
+        return { error: cleanParserError(err[0] ? err[0].textContent : '') };
       }
       return doc;
     } catch (e) { return { error: String(e && e.message || e) }; }
+  }
+
+  function cleanParserError(raw) {
+    var t = String(raw || '').replace(/\s+/g, ' ').trim();
+    var m = /line (\d+) at column (\d+):\s*(.+?)(?:\s*Below is a rendering.*)?$/i.exec(t);
+    if (m) return 'error on line ' + m[1] + ', column ' + m[2] + ': ' + m[3].replace(/\.$/, '').slice(0, 160) + '.';
+    var f = /XML Parsing Error:\s*(.+?)\s*Location:.*?Line Number (\d+), Column (\d+)/i.exec(t);
+    if (f) return 'error on line ' + f[2] + ', column ' + f[3] + ': ' + f[1].replace(/\.$/, '').slice(0, 160) + '.';
+    t = t.replace(/^This page contains the following errors:\s*/i, '').replace(/\s*Below is a rendering.*$/i, '');
+    return (t || 'parser error').slice(0, 200);
   }
 
   sample.addEventListener('change', function () {
@@ -133,6 +142,7 @@
     [['pass', 'Passed'], ['fail', 'Failed'], ['warn', 'Warnings'], ['na', 'Not applicable']].forEach(function (c) {
       var b = el('div', 'ec-count ec-count--' + c[0]);
       b.appendChild(el('span', 'ec-count__n', String(r.counts[c[0]] || 0)));
+      b.appendChild(document.createTextNode(' '));
       b.appendChild(el('span', 'ec-count__l', c[1]));
       counts.appendChild(b);
     });
