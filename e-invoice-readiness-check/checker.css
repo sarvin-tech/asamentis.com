@@ -113,7 +113,7 @@
 .x-prose.ec-wide { max-width: 1240px; }
 .x-prose.ec-wide > p, .x-prose.ec-wide > ul, .x-prose.ec-wide > h2 { max-width: 70ch; }
 .ec-report { scroll-margin-top: 96px; }
-.ec-scope { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 3vw, 40px); }
+.ec-scope { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 3vw, 40px); margin-top: 32px; }
 .ec-scope h3 { margin-top: 0; }
 .x-prose .ec-src { list-style: none; padding: 0; margin: 0; }
 .x-prose .ec-src li { padding: 12px 0; border-bottom: 1px solid var(--stroke-secondary); }

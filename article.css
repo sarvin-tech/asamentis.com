@@ -461,6 +461,11 @@
 .x-table th { font: var(--weight-regular) var(--size-caption)/1.4 var(--sans); letter-spacing: 0.18em; text-transform: uppercase; color: var(--x-gold); border-bottom-color: var(--stroke-primary); }
 .x-table td:first-child { color: var(--text-primary); }
 .x-table-wrap { overflow-x: auto; }
+.x-table thead th { white-space: normal; }
+@media (max-width: 599px) {
+  .x-table th { letter-spacing: 0.12em; }
+  .x-table th, .x-table td { padding-right: 12px; }
+}
 .x-sources { margin-top: 28px; font-size: var(--size-small) !important; }
 .x-note { margin-top: 28px; padding: 20px 24px; border: 1px solid var(--stroke-secondary); background: rgb(214 189 138 / 0.04); }
 .x-note p { margin-top: 0; }
@@ -475,3 +480,5 @@
 .x-related a { display: flex; justify-content: space-between; gap: 20px; align-items: baseline; padding: 24px 0; border-bottom: 1px solid var(--stroke-primary); text-decoration: none; color: var(--text-primary); font: 300 clamp(22px, 2.4vw, 32px)/1.2 var(--serif); }
 .x-related a span { font: var(--weight-regular) var(--size-caption)/1 var(--sans); letter-spacing: 0.2em; text-transform: uppercase; color: var(--x-gold); white-space: nowrap; }
 .x-related a:hover { color: var(--x-gold); }
+.x-prose .x-related { padding-left: 0; gap: 0; margin-top: 24px; }
+.x-faq h2 + details { margin-top: 28px; }
