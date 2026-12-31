@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
-    <title>E-Invoice Readiness Check: ZATCA Phase 2 and UAE PINT AE Field Check | ASAMENTIS</title>
-    <meta name="description" content="Free browser-based check of a sample e-invoice (UBL 2.1 XML or JSON) against key mandatory fields of ZATCA Phase 2 and UAE PINT AE. Field, rule, status and finding for each check. No data leaves your browser." />
+    <title>E-Invoice Readiness Check: ZATCA Phase 2, UAE PINT AE and Slovakia eFaktura | ASAMENTIS</title>
+    <meta name="description" content="Free browser-based check of a sample e-invoice (UBL 2.1 XML or JSON) against key mandatory fields of ZATCA Phase 2, UAE PINT AE and Slovakia eFaktura (Peppol BIS 3.0). Field, rule, status and finding for each check. No data leaves your browser." />
     <meta name="author" content="Sarvin Behyad" />
     <link rel="canonical" href="https://asamentis.com/e-invoice-readiness-check/" />
     <meta name="theme-color" content="#080b15" />
@@ -14,8 +14,8 @@
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23080b15'/%3E%3Crect x='1.5' y='1.5' width='29' height='29' rx='5.5' fill='none' stroke='%23d6bd8a' stroke-opacity='.35'/%3E%3Cg fill='none' stroke='%23d6bd8a' stroke-linecap='square'%3E%3Cpath d='M16 6.5 10.3 24.5' stroke-width='1'/%3E%3Cpath d='M16 6.5 22.2 24.5' stroke-width='2.6'/%3E%3Cpath d='M12.4 18.2h7.6M8.4 24.8h4.2M19.8 24.8h5' stroke-width='1'/%3E%3C/g%3E%3C/svg%3E" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="ASAMENTIS" />
-    <meta property="og:title" content="E-invoice readiness check: ZATCA Phase 2 and UAE PINT AE" />
-    <meta property="og:description" content="Check one sample invoice against key mandatory fields of ZATCA Phase 2 and UAE PINT AE. Runs in your browser; nothing is uploaded or stored." />
+    <meta property="og:title" content="E-invoice readiness check: ZATCA Phase 2, UAE PINT AE and Slovakia eFaktura" />
+    <meta property="og:description" content="Check one sample invoice against key mandatory fields of ZATCA Phase 2, UAE PINT AE and Slovakia eFaktura. Runs in your browser; nothing is uploaded or stored." />
     <meta property="og:url" content="https://asamentis.com/e-invoice-readiness-check/" />
     <meta property="og:image" content="https://asamentis.com/asamentis-hero.jpg" />
     <meta property="og:image:width" content="1200" />
@@ -32,7 +32,7 @@
     "@type": "WebApplication",
     "@id": "https://asamentis.com/e-invoice-readiness-check/#app",
     "name": "E-invoice readiness check (ZATCA Phase 2 and UAE PINT AE)",
-    "description": "Browser-based basic field check of a sample e-invoice in UBL 2.1 XML or JSON against key mandatory fields of ZATCA Phase 2 and UAE PINT AE. Not a certification.",
+    "description": "Browser-based basic field check of a sample e-invoice in UBL 2.1 XML or JSON against key mandatory fields of ZATCA Phase 2, UAE PINT AE and Slovakia eFaktura (Peppol BIS Billing 3.0). Not a certification.",
     "url": "https://asamentis.com/e-invoice-readiness-check/",
     "applicationCategory": "BusinessApplication",
     "operatingSystem": "Any (web browser)",
@@ -91,11 +91,11 @@
         <section class="x-svc-hero">
           <div class="x-wrap">
             <p class="x-crumbs"><a href="/">Asamentis</a> &nbsp;/&nbsp; <a href="/#services">Services</a> &nbsp;/&nbsp; E-invoice readiness check</p>
-            <p class="x-kicker ec-mt">For finance, tax and ERP teams in Saudi Arabia and the UAE</p>
+            <p class="x-kicker ec-mt">For finance, tax and ERP teams in Saudi Arabia, the UAE and Slovakia</p>
             <h1>E-invoice readiness check, <em>field by field.</em></h1>
-            <p class="x-lede">Paste or upload one sample invoice in UBL 2.1 XML or JSON. The check reports which key mandatory fields for ZATCA Phase 2 or UAE PINT AE are present, which are missing or malformed, and which totals do not reconcile, with the official term and rule reference for every finding.</p>
+            <p class="x-lede">Paste or upload one sample invoice in UBL 2.1 XML or JSON. The check reports which key mandatory fields for ZATCA Phase 2, UAE PINT AE or Slovakia eFaktura are present, which are missing or malformed, and which totals do not reconcile, with the official term and rule reference for every finding.</p>
             <dl class="x-facts">
-              <div><dt>Frameworks</dt><dd>ZATCA Phase&nbsp;2 &middot; PINT&nbsp;AE</dd></div>
+              <div><dt>Frameworks</dt><dd>ZATCA Phase&nbsp;2 &middot; PINT&nbsp;AE &middot; eFakt<span lang="sk">ú</span>ra&nbsp;SK</dd></div>
               <div><dt>Processing</dt><dd>In your browser only</dd></div>
               <div><dt>Cost</dt><dd>Free</dd></div>
             </dl>
@@ -112,7 +112,7 @@
               <div class="ec-panel">
                 <div class="ec-panel__head">
                   <h2 class="ec-panel__title" id="ec-title">Readiness check</h2>
-                  <p class="ec-panel__note">Basic check, not a certification. Rule selection v1.0, sources reviewed 29 December 2026.</p>
+                  <p class="ec-panel__note">Basic check, not a certification. Rule selection v1.1, sources reviewed 31 December 2026.</p>
                 </div>
                 <div class="ec-controls">
                   <div class="ec-field">
@@ -121,6 +121,7 @@
                       <option value="auto">Detect from document</option>
                       <option value="KSA">ZATCA Phase 2 (Saudi Arabia)</option>
                       <option value="UAE">PINT AE (United Arab Emirates)</option>
+                      <option value="SK">eFaktura, Peppol BIS 3.0 (Slovakia)</option>
                     </select>
                   </div>
                   <div class="ec-field">
@@ -197,6 +198,41 @@
           </div>
         </section>
 
+        <section class="x-sec" id="slovakia">
+          <div class="x-wrap x-prose ec-wide">
+            <p class="x-label"><span>SK</span> Slovakia</p>
+            <h2 class="ec-mt">Slovakia eFakt<span lang="sk">ú</span>ra, <em>live from 1 January 2027.</em></h2>
+            <p>From 1 January 2027, Slovak VAT payers issue domestic B2B invoices as structured e-invoices (EN&nbsp;16931, Peppol BIS Billing&nbsp;3.0) through a certified provider, the &ldquo;digital postman&rdquo;. Every domestic business, including companies that are not VAT payers, must be able to receive them. Software that issues invoices has to send them to the postman&rsquo;s API and read the delivery result back.</p>
+            <dl class="x-facts">
+              <div><dt>Start</dt><dd>1&nbsp;January&nbsp;2027</dd></div>
+              <div><dt>Grace to connect</dt><dd>28&nbsp;February&nbsp;2027*</dd></div>
+              <div><dt>No fines for late issue</dt><dd>to 30&nbsp;June&nbsp;2027</dd></div>
+            </dl>
+            <p class="x-sources">* For businesses that chose their digital postman by 31 December 2026: two more months to sign the contract and connect without a penalty. From 1 January to 30 June 2027 there are no fines for missing the 15-day deadline to issue an e-invoice or for selected reporting breaches. Source: Financial Administration of the Slovak Republic, news of 8 December 2026.</p>
+            <div class="ec-scope">
+              <div>
+                <h3>What the check covers for Slovakia</h3>
+                <ul>
+                  <li>Peppol BIS Billing 3.0 specification and process identifiers, invoice number, issue date, type code (380, 381, 383, 384, 388) and currency</li>
+                  <li>Buyer reference or order reference (an invoice with neither is rejected by the network) and a due date or payment terms</li>
+                  <li>Seller and buyer electronic address with scheme 0245 and the 10-digit DI&#268;, VAT number (SK + DI&#268;) and I&#268;O</li>
+                  <li>Document totals, VAT breakdown arithmetic, VAT categories and current Slovak rates (23&nbsp;%, 19&nbsp;%, 5&nbsp;%)</li>
+                  <li>Line amount = quantity &times; price, item name and net price on every line</li>
+                </ul>
+              </div>
+              <div>
+                <h3>Postman integration for software vendors</h3>
+                <ul>
+                  <li>For billing, ERP and e-shop software whose customers ask for eFakt<span lang="sk">ú</span>ra: we add the postman API to your product, under your name.</li>
+                  <li>Your invoice data mapped to Peppol BIS 3.0 UBL, sent through the postman&rsquo;s API, with delivery receipts and errors written back to your system.</li>
+                  <li>Built and tested end to end on the Peppol test network before go-live; source code handed over to you.</li>
+                  <li>Fixed price per connection, from &euro;900, quoted in writing first. Everything by email.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
         <section class="x-sec" id="sources">
           <div class="x-wrap x-prose">
             <p class="x-label"><span>II</span> Official sources</p>
@@ -207,8 +243,10 @@
               <li><a href="https://zatca.gov.sa/en/E-Invoicing/Introduction/Guidelines/Documents/E-invoicing-Detailed-Technical-Guideline.pdf" target="_blank" rel="noopener">ZATCA, E-invoicing Detailed Technical Guidelines</a><span>Section 6, QR code fields and TLV encoding.</span></li>
               <li><a href="https://mof.gov.ae/wp-content/uploads/2026/10/UAE-Electronic-Invoice-Mandatory-Field-Requirements.pdf" target="_blank" rel="noopener">UAE Ministry of Finance, UAE Electronic Invoice Mandatory Fields</a><span>Version 1.1, 28 October 2026. Fields for an electronic tax invoice and a commercial invoice.</span></li>
               <li><a href="https://docs.peppol.eu/poac/ae/v1.0.5/pint-ae/" target="_blank" rel="noopener">OpenPeppol, PINT AE (Peppol United Arab Emirates specification)</a><span>Version 1.0.5. Shared PINT rules and <a href="https://docs.peppol.eu/poac/ae/v1.0.5/pint-ae/trn-invoice/rule/PINT-jurisdiction-aligned-rules/" target="_blank" rel="noopener">AE-specific rules</a>.</span></li>
+              <li><a href="https://www.financnasprava.sk/sk/pre-media/novinky/archiv-noviniek/detail-novinky/_novela-dph-efak-ts" target="_blank" rel="noopener" lang="sk">Finan&#269;n&aacute; spr&aacute;va SR, Novela z&aacute;kona o DPH ul&#318;ah&#269;uje zav&aacute;dzanie eFakt&uacute;ry</a><span>8 December 2026. Start date 1 January 2027 and the two grace periods.</span></li>
+              <li><a href="https://docs.peppol.eu/poacc/billing/3.0/" target="_blank" rel="noopener">OpenPeppol, Peppol BIS Billing 3.0</a><span>EN 16931 business rules (BR, BR-CO) and Peppol rules (PEPPOL-EN16931) used for the Slovak check.</span></li>
             </ul>
-            <p class="x-sources">Sources reviewed on 29 December 2026. The UAE sample marked &ldquo;expected to pass&rdquo; also passes the official PINT AE 1.0.5 Schematron. Requirements change; always confirm against the ZATCA and MoF portals.</p>
+            <p class="x-sources">Sources reviewed on 29 December 2026 (Slovak sources on 31 December 2026). The Slovak sample marked &ldquo;expected to pass&rdquo; is built from an invoice delivered on the Peppol test network. The UAE sample marked &ldquo;expected to pass&rdquo; also passes the official PINT AE 1.0.5 Schematron. Requirements change; always confirm against the ZATCA and MoF portals.</p>
           </div>
         </section>
 
@@ -219,7 +257,7 @@
             <p>UBL 2.1 Invoice and CreditNote documents are read directly, with any namespace prefixes. For systems that do not yet produce XML, the check also accepts one JSON object with the same fields. Load the JSON sample above to see a complete example.</p>
             <details><summary>JSON field reference</summary>
               <pre>{
-  "jurisdiction": "KSA" | "UAE",          optional, otherwise detected
+  "jurisdiction": "KSA" | "UAE" | "SK",          optional, otherwise detected
   "root": "Invoice" | "CreditNote",
   "customizationId", "profileId", "profileExecutionId",
   "id", "uuid", "issueDate", "issueTime", "dueDate",
@@ -291,6 +329,7 @@
             <details><summary>Should I paste real customer data?</summary><p>You can, because nothing leaves your device, but a test or anonymised invoice from the same system gives the same structural result.</p></details>
             <details><summary>The check passed. Are we compliant?</summary><p>Not necessarily. A pass covers the selected fields in this one document. Compliance depends on the full rule sets, the cryptographic stamp, the invoice chain, onboarding and the way the system behaves across all document types.</p></details>
             <details><summary>Why does a field show as not applicable?</summary><p>Some requirements depend on the document type or transaction flags, for example the supply date on a ZATCA standard tax invoice or the payment due date on a UAE credit note. The finding explains the condition.</p></details>
+            <details><summary>Does the check work for Slovak eFakt<span lang="sk">ú</span>ra?</summary><p>Yes. Choose &ldquo;eFaktura, Peppol BIS 3.0 (Slovakia)&rdquo; or let the page detect it from the 0245 electronic address. It covers the fields listed in the Slovakia section. It does not replace the postman&rsquo;s own validation before sending.</p></details>
             <details><summary>Can the review be done without a call?</summary><p>Yes. Everything is handled in writing by email, which also leaves a clear record of what was checked.</p></details>
           </div>
         </section>
@@ -300,6 +339,7 @@
             <p class="x-label"><span>VI</span> Related</p>
             <ul class="x-related">
               <li><a href="/uae-e-invoicing-readiness-check/">UAE e-invoicing (PINT AE) written review and connector for accounting firms <span>Read&nbsp;↗</span></a></li>
+              <li><a href="#slovakia">Slovakia eFaktura: postman API integration for software vendors and e-shops <span>Read&nbsp;↓</span></a></li>
               <li><a href="/zatca-phase-2-wave-25-integration/">Saudi ZATCA Phase 2 (Wave 25) integration help <span>Read&nbsp;↗</span></a></li>
             </ul>
           </div>

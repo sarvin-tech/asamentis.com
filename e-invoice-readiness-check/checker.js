@@ -7,11 +7,13 @@
  *  - ZATCA E-invoicing Detailed Technical Guidelines (QR code, section 6)
  *  - UAE Ministry of Finance, UAE Electronic Invoice Mandatory Fields v1.1 (28 Oct 2026)
  *  - OpenPeppol PINT AE 1.0.5 (shared PINT rules and AE specific rules)
+ *  - EN 16931 and OpenPeppol BIS Billing 3.0 rules; Slovak conventions for eFaktura
+ *    (Act 385/2025 as amended, Financial Administration notice of 8 Dec 2026)
  */
 (function (root) {
   'use strict';
 
-  var VERSION = '1.0.0';
+  var VERSION = '1.1.0';
 
   /* ---------- small helpers ---------- */
 
@@ -213,6 +215,9 @@
       instructionNotes: all(r, 'PaymentMeans/InstructionNote').map(function (n) { return s(n.textContent); }),
       billingReferences: all(r, 'BillingReference/InvoiceDocumentReference/ID').map(function (n) { return s(n.textContent); }),
       supplyDate: tx(r, 'Delivery/ActualDeliveryDate'),
+      buyerReference: tx(r, 'BuyerReference'),
+      orderReference: tx(r, 'OrderReference/ID'),
+      paymentTerms: tx(r, 'PaymentTerms/Note'),
       icv: findRef('ICV') ? findRef('ICV').uuid : '',
       pih: findRef('PIH') ? findRef('PIH').embedded : '',
       qr: findRef('QR') ? findRef('QR').embedded : '',
@@ -292,6 +297,7 @@
       instructionNotes: arr(j.instructionNotes).map(s).filter(has),
       billingReferences: arr(j.billingReferences).map(s).filter(has),
       supplyDate: s(j.supplyDate),
+      buyerReference: s(j.buyerReference), orderReference: s(j.orderReference), paymentTerms: s(j.paymentTerms),
       icv: s(j.icv), pih: s(j.pih), qr: s(j.qr),
       hasIcvRef: has(j.icv), hasPihRef: has(j.pih), hasQrRef: has(j.qr),
       signatureExtension: j.signatureExtension === true,
@@ -878,15 +884,104 @@
     return rep.finish();
   }
 
+
+  /* ---------- Slovakia eFaktura (Peppol BIS Billing 3.0) ---------- */
+
+  var BIS3_CUSTOMIZATION = 'urn:cen.eu:en16931:2017#compliant#urn:fdc:peppol.eu:2017:poacc:billing:3.0';
+  var BIS3_PROFILE = 'urn:fdc:peppol.eu:2017:poacc:billing:01:1.0';
+  var SK_RATES = [23, 19, 5];
+
+  function skParty(rep, sec, p, who, ruleName, ruleEp) {
+    var a = p.address || {};
+    rep.req(sec, who + ' name', who === 'Seller' ? 'BT-27' : 'BT-44', ruleName, p.name);
+    var digits = '';
+    if (!has(p.endpointId)) rep.add(sec, who + ' electronic address', who === 'Seller' ? 'BT-34' : 'BT-49', ruleEp, 'fail', 'Missing. A Slovak business is addressed as 0245:<DIČ digits>.');
+    else if (!has(p.endpointScheme)) rep.add(sec, who + ' electronic address', who === 'Seller' ? 'BT-34-1' : 'BT-49-1', 'BR-62 / BR-63', 'fail', 'schemeID missing; use 0245 for a Slovak business.');
+    else if (a.country === 'SK' && p.endpointScheme !== '0245') rep.add(sec, who + ' electronic address', who === 'Seller' ? 'BT-34-1' : 'BT-49-1', 'Slovak eFaktura convention', 'fail', 'schemeID "' + clip(p.endpointScheme) + '"; a Slovak business uses 0245 with the 10-digit DIČ.');
+    else if (p.endpointScheme === '0245' && !/^\d{10}$/.test(p.endpointId)) rep.add(sec, who + ' electronic address', who === 'Seller' ? 'BT-34' : 'BT-49', 'Slovak eFaktura convention', 'fail', '"' + clip(p.endpointId) + '" should be the 10-digit DIČ without the SK prefix.');
+    else { if (p.endpointScheme === '0245') digits = p.endpointId; rep.add(sec, who + ' electronic address', who === 'Seller' ? 'BT-34' : 'BT-49', ruleEp, 'pass', p.endpointScheme + ':' + p.endpointId); }
+    var vat = vatOf(p);
+    if (has(vat)) {
+      if (a.country === 'SK' && !/^SK\d{10}$/.test(vat)) rep.add(sec, who + ' VAT identifier', who === 'Seller' ? 'BT-31' : 'BT-48', 'BR-CO-09', 'fail', '"' + clip(vat) + '" should be SK followed by 10 digits (IČ DPH).');
+      else if (digits && vat.replace(/^SK/, '') !== digits) rep.add(sec, who + ' VAT identifier', who === 'Seller' ? 'BT-31' : 'BT-48', 'Slovak eFaktura convention', 'warn', vat + ' differs from the DIČ in the electronic address (' + digits + '). Usually IČ DPH = SK + DIČ; check the master data.');
+      else rep.add(sec, who + ' VAT identifier', who === 'Seller' ? 'BT-31' : 'BT-48', 'BR-CO-09', 'pass', vat);
+    } else if (who === 'Seller') rep.add(sec, 'Seller VAT identifier', 'BT-31', 'BR-S-02', 'warn', 'No VAT identifier. Required for standard-rated (S) supplies; a non-VAT payer uses category O.');
+    if (a.country === 'SK') {
+      if (!has(p.legalId)) rep.add(sec, who + ' IČO (legal registration ID)', who === 'Seller' ? 'BT-30' : 'BT-47', 'Slovak eFaktura convention', 'warn', 'No IČO in PartyLegalEntity/CompanyID. Postmen match the sender by DIČ and IČO; add it when the company has one.');
+      else if (!/^\d{8}$/.test(p.legalId)) rep.add(sec, who + ' IČO (legal registration ID)', who === 'Seller' ? 'BT-30' : 'BT-47', 'Slovak eFaktura convention', 'warn', '"' + clip(p.legalId) + '" is not an 8-digit IČO.');
+      else rep.add(sec, who + ' IČO (legal registration ID)', who === 'Seller' ? 'BT-30' : 'BT-47', 'Slovak eFaktura convention', 'pass', p.legalId);
+    }
+    if (!a.present || !has(a.country)) rep.add(sec, who + ' country code', who === 'Seller' ? 'BT-40' : 'BT-55', who === 'Seller' ? 'BR-09' : 'BR-11', 'fail', 'Missing.');
+    else rep.add(sec, who + ' country code', who === 'Seller' ? 'BT-40' : 'BT-55', who === 'Seller' ? 'BR-09' : 'BR-11', 'pass', a.country + (has(a.city) ? ', ' + clip(a.city) : ''));
+  }
+
+  function checkSK(m) {
+    var rep = new Report('SK');
+    var D = 'Document', S = 'Seller', B = 'Buyer', T = 'Totals', V = 'VAT breakdown', L = 'Invoice lines';
+    var isCN = m.root === 'CreditNote';
+    var tc = m.typeCode;
+    if (m.customizationId === BIS3_CUSTOMIZATION) rep.add(D, 'Specification identifier', 'BT-24', 'BR-01, PEPPOL-EN16931-R004', 'pass', m.customizationId);
+    else rep.add(D, 'Specification identifier', 'BT-24', 'BR-01, PEPPOL-EN16931-R004', 'fail', has(m.customizationId) ? '"' + clip(m.customizationId) + '" must be exactly ' + BIS3_CUSTOMIZATION + '.' : 'Missing.');
+    if (m.profileId === BIS3_PROFILE) rep.add(D, 'Business process type', 'BT-23', 'PEPPOL-EN16931-R001, R007', 'pass', m.profileId);
+    else rep.add(D, 'Business process type', 'BT-23', 'PEPPOL-EN16931-R001, R007', 'fail', has(m.profileId) ? '"' + clip(m.profileId) + '" must be ' + BIS3_PROFILE + '.' : 'Missing.');
+    rep.req(D, 'Invoice number', 'BT-1', 'BR-02', m.id);
+    if (!has(m.issueDate)) rep.add(D, 'Issue date', 'BT-2', 'BR-03', 'fail', 'Missing.');
+    else if (!isValidDate(m.issueDate)) rep.add(D, 'Issue date', 'BT-2', 'BR-03', 'fail', '"' + clip(m.issueDate) + '" is not a valid YYYY-MM-DD date.');
+    else rep.add(D, 'Issue date', 'BT-2', 'BR-03', 'pass', m.issueDate);
+    var okTc = isCN ? ['381'] : ['380', '383', '384', '386', '388', '389', '751'];
+    if (!has(tc)) rep.add(D, 'Invoice type code', 'BT-3', 'BR-04', 'fail', 'Missing.');
+    else if (okTc.indexOf(tc) < 0) rep.add(D, 'Invoice type code', 'BT-3', 'PEPPOL-EN16931-P0100/P0101', 'warn', '"' + clip(tc) + '" is unusual for Slovak practice (380 invoice, 381 credit note, 383 debit note, 384 corrected invoice, 388 tax document for a received payment).');
+    else rep.add(D, 'Invoice type code', 'BT-3', 'BR-04', 'pass', tc);
+    if (!/^[A-Z]{3}$/.test(m.currency)) rep.add(D, 'Invoice currency code', 'BT-5', 'BR-05', 'fail', has(m.currency) ? '"' + clip(m.currency) + '" is not an ISO 4217 code.' : 'Missing.');
+    else if (m.currency !== 'EUR' && m.taxCurrency !== 'EUR') rep.add(D, 'Invoice currency code', 'BT-5, BT-6', 'Slovak VAT in EUR', 'warn', m.currency + ' invoice without VAT accounting currency EUR (BT-6) and the VAT total in EUR.');
+    else rep.add(D, 'Invoice currency code', 'BT-5', 'BR-05', 'pass', m.currency);
+    if (has(m.buyerReference) || has(m.orderReference)) rep.add(D, 'Buyer reference or order reference', 'BT-10 / BT-13', 'PEPPOL-EN16931-R003', 'pass', clip(m.buyerReference || m.orderReference));
+    else rep.add(D, 'Buyer reference or order reference', 'BT-10 / BT-13', 'PEPPOL-EN16931-R003', 'fail', 'Missing. The Peppol network rejects an invoice with neither BuyerReference nor OrderReference.');
+    var payable = num(m.totals.payable);
+    if (!(payable > 0)) rep.add(D, 'Due date or payment terms', 'BT-9 / BT-20', 'BR-CO-25', 'na', 'Not required when the amount due is not positive.');
+    else if (has(m.dueDate) || has(m.paymentTerms)) rep.add(D, 'Due date or payment terms', 'BT-9 / BT-20', 'BR-CO-25', 'pass', has(m.dueDate) ? m.dueDate : clip(m.paymentTerms));
+    else rep.add(D, 'Due date or payment terms', 'BT-9 / BT-20', 'BR-CO-25', 'fail', 'Missing. A positive amount due needs a due date or payment terms.');
+    if (isCN || tc === '381' || tc === '384') {
+      if (m.billingReferences.length) rep.add(D, 'Preceding invoice reference', 'BT-25', 'Slovak practice (§ 71 Act 222/2004)', 'pass', clip(m.billingReferences[0]));
+      else rep.add(D, 'Preceding invoice reference', 'BT-25', 'Slovak practice (§ 71 Act 222/2004)', 'warn', 'A correction document should name the invoice it corrects.');
+    }
+    skParty(rep, S, m.seller, 'Seller', 'BR-06', 'PEPPOL-EN16931-R020');
+    skParty(rep, B, m.buyer, 'Buyer', 'BR-07', 'PEPPOL-EN16931-R010');
+    commonTotals(rep, m, T, V, 'BT', 'BR');
+    var ls = m.lines;
+    if (!ls.length) rep.add(L, 'Invoice lines', 'BG-25', 'BR-16', 'fail', 'At least one invoice line is required.');
+    lineCheck(rep, L, 'Line net amount', 'BT-131', 'BR-24', ls, function (l) { return isFinite(num(l.netAmount)) || 'net amount missing'; });
+    lineCheck(rep, L, 'Item name', 'BT-153', 'BR-25', ls, function (l) { return has(l.itemName) || 'item name missing'; });
+    lineCheck(rep, L, 'Item net price', 'BT-146', 'BR-26, BR-27', ls, function (l) { var p = num(l.netPrice); return !isFinite(p) ? 'net price missing' : (p < 0 ? 'net price must not be negative' : true); });
+    lineCheck(rep, L, 'Item VAT category and rate', 'BT-151, BT-152', 'BR-CO-04, BR-S-05', ls, function (l) {
+      if (!has(l.taxCategory)) return 'VAT category missing';
+      if (['S', 'Z', 'E', 'AE', 'K', 'G', 'O', 'L', 'M'].indexOf(l.taxCategory) < 0) return 'VAT category "' + l.taxCategory + '" is not in UNCL5305';
+      if (l.taxCategory === 'S' && !(num(l.taxPercent) > 0)) return 'standard-rated line needs a rate greater than zero';
+      return true;
+    });
+    lineCheck(rep, L, 'Slovak VAT rate', 'BT-152', 'Act 222/2004 as amended (23 %, 19 %, 5 % from 2025)', ls, function (l) {
+      if (l.taxCategory !== 'S') return null;
+      return SK_RATES.indexOf(num(l.taxPercent)) >= 0 || ('rate ' + l.taxPercent + ' % is not a current Slovak rate (23, 19 or 5)');
+    });
+    lineCheck(rep, L, 'Line amount = quantity x price', 'BT-131', 'PEPPOL-EN16931-R120', ls, function (l) {
+      var q = num(l.quantity), p = num(l.netPrice), n = num(l.netAmount), bq = has(l.baseQuantity) ? num(l.baseQuantity) : 1;
+      if (!isFinite(q) || !isFinite(p) || !isFinite(n) || !(bq > 0)) return null;
+      if (l.allowances && l.allowances.length) return null;
+      return Math.abs(round2(q * p / bq) - round2(n)) <= 0.0100001 || ('stated ' + fmt(n) + ', quantity x price = ' + fmt(q * p / bq));
+    });
+    return rep.finish();
+  }
+
   /* ---------- entry point ---------- */
 
   function detect(m) {
-    if (m.jurisdiction === 'KSA' || m.jurisdiction === 'UAE') return m.jurisdiction;
+    if (m.jurisdiction === 'KSA' || m.jurisdiction === 'UAE' || m.jurisdiction === 'SK') return m.jurisdiction;
     if (/@ae-1/.test(m.customizationId)) return 'UAE';
     if (/^0[12]/.test(m.typeName) || m.profileId === 'reporting:1.0' || m.taxCurrency === 'SAR' || has(m.icv) || has(m.pih)) return 'KSA';
     var sc = (m.seller.address || {}).country;
     if (sc === 'SA') return 'KSA';
     if (sc === 'AE' || m.seller.endpointScheme === '0235') return 'UAE';
+    if (sc === 'SK' || m.seller.endpointScheme === '0245') return 'SK';
     return '';
   }
 
@@ -916,8 +1011,8 @@
       return { error: 'format', message: 'Unrecognised input. Paste UBL 2.1 XML (starting with <) or JSON (starting with {).' };
     }
     var j2 = opts.jurisdiction && opts.jurisdiction !== 'auto' ? opts.jurisdiction : detect(model);
-    if (j2 !== 'KSA' && j2 !== 'UAE') return { error: 'jurisdiction', message: 'Could not tell whether this is a ZATCA (KSA) or PINT AE (UAE) document. Select the framework and run the check again.' };
-    var res = j2 === 'KSA' ? checkKSA(model, opts) : checkUAE(model, opts);
+    if (j2 !== 'KSA' && j2 !== 'UAE' && j2 !== 'SK') return { error: 'jurisdiction', message: 'Could not tell whether this is a ZATCA (KSA), PINT AE (UAE) or Slovak eFaktura (SK) document. Select the framework and run the check again.' };
+    var res = j2 === 'KSA' ? checkKSA(model, opts) : (j2 === 'SK' ? checkSK(model, opts) : checkUAE(model, opts));
     if (model.format === 'ubl-xml') {
       var ns = model.rootNamespace;
       var want = 'urn:oasis:names:specification:ubl:schema:xsd:' + model.root + '-2';

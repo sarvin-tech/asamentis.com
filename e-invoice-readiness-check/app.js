@@ -9,7 +9,7 @@
   var runBtn = $('ec-run'), clearBtn = $('ec-clear'), msg = $('ec-message'), out = $('ec-report'), fileName = $('ec-file-name');
   if (!C || !input) return;
 
-  var FW_LABEL = { KSA: 'ZATCA Phase 2, Kingdom of Saudi Arabia', UAE: 'PINT AE 1.0.5, United Arab Emirates' };
+  var FW_LABEL = { KSA: 'ZATCA Phase 2, Kingdom of Saudi Arabia', UAE: 'PINT AE 1.0.5, United Arab Emirates', SK: 'Peppol BIS Billing 3.0, Slovakia (eFaktura)' };
   var STATUS_LABEL = { pass: 'Pass', fail: 'Fail', warn: 'Warning', na: 'Not applicable' };
   var last = null, issuesOnly = false;
 
@@ -121,7 +121,7 @@
     var top = el('div', 'ec-rh__top');
     var titles = el('div');
     titles.appendChild(el('p', 'ec-eyebrow', 'Readiness report'));
-    titles.appendChild(el('h2', 'ec-rh__title', r.jurisdiction === 'KSA' ? 'ZATCA Phase 2 basic field check' : 'UAE PINT AE basic field check'));
+    titles.appendChild(el('h2', 'ec-rh__title', r.jurisdiction === 'KSA' ? 'ZATCA Phase 2 basic field check' : (r.jurisdiction === 'SK' ? 'Slovakia eFaktura basic field check' : 'UAE PINT AE basic field check')));
     top.appendChild(titles);
     var verdict = el('p', 'ec-verdict ec-verdict--' + r.verdict);
     verdict.textContent = r.verdict === 'fail' ? 'Not ready: ' + r.counts.fail + ' check' + (r.counts.fail === 1 ? '' : 's') + ' failed'
