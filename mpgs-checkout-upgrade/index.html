@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Mastercard Gateway (MPGS) Checkout Upgrade to v100 | ASAMENTIS</title>
+    <meta name="description" content="Mastercard Gateway (MPGS) is retiring Hosted Checkout v62 and earlier and API v48 and earlier (31 March 2027). Free checkout check; fixed-price upgrade to v100: $490 per checkout, $890 with webhooks and mobile app. White-label for agencies." />
+    <meta name="author" content="Sarvin Behyad" />
+    <link rel="canonical" href="https://asamentis.com/mpgs-checkout-upgrade/" />
+    <link rel="alternate" hreflang="en" href="https://asamentis.com/mpgs-checkout-upgrade/" />
+    <link rel="alternate" hreflang="x-default" href="https://asamentis.com/mpgs-checkout-upgrade/" />
+    <meta name="theme-color" content="#080b15" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23080b15'/%3E%3Crect x='1.5' y='1.5' width='29' height='29' rx='5.5' fill='none' stroke='%23d6bd8a' stroke-opacity='.35'/%3E%3Cg fill='none' stroke='%23d6bd8a' stroke-linecap='square'%3E%3Cpath d='M16 6.5 10.3 24.5' stroke-width='1'/%3E%3Cpath d='M16 6.5 22.2 24.5' stroke-width='2.6'/%3E%3Cpath d='M12.4 18.2h7.6M8.4 24.8h4.2M19.8 24.8h5' stroke-width='1'/%3E%3C/g%3E%3C/svg%3E" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="ASAMENTIS" />
+    <meta property="og:title" content="Mastercard Gateway (MPGS) checkout upgrade to version 100" />
+    <meta property="og:description" content="Mastercard Gateway (MPGS) is retiring Hosted Checkout v62 and earlier and API v48 and earlier (31 March 2027). Free checkout check; fixed-price upgrade to v100: $490 per checkout, $890 with webhooks and mobile app. White-label for agencies." />
+    <meta property="og:url" content="https://asamentis.com/mpgs-checkout-upgrade/" />
+    <meta property="og:image" content="https://asamentis.com/asamentis-hero.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Mastercard Gateway (MPGS) checkout upgrade to version 100" />
+    <meta name="twitter:description" content="Mastercard Gateway (MPGS) is retiring Hosted Checkout v62 and earlier and API v48 and earlier (31 March 2027). Free checkout check; fixed-price upgrade to v100: $490 per checkout, $890 with webhooks and mobile app. White-label for agencies." />
+    <meta name="twitter:image" content="https://asamentis.com/asamentis-hero.jpg" />
+    <script type="application/ld+json">
+[{"@context": "https://schema.org", "@type": "Service", "@id": "https://asamentis.com/mpgs-checkout-upgrade/#service", "name": "Mastercard Gateway (MPGS) checkout upgrade to version 100", "serviceType": "Payment gateway integration upgrade", "description": "Mastercard Gateway (MPGS) is retiring Hosted Checkout v62 and earlier and API v48 and earlier (31 March 2027). Free checkout check; fixed-price upgrade to v100: $490 per checkout, $890 with webhooks and mobile app. White-label for agencies.", "url": "https://asamentis.com/mpgs-checkout-upgrade/", "inLanguage": "en", "provider": {"@type": "Organization", "@id": "https://asamentis.com/#organization", "name": "ASAMENTIS", "url": "https://asamentis.com/"}, "areaServed": ["AE", "SA", "BH", "KW", "OM", "QA"], "audience": {"@type": "BusinessAudience", "audienceType": "Web agencies and merchants using Mastercard Gateway"}, "offers": [{"@type": "Offer", "name": "Checkout check", "priceCurrency": "USD", "price": "0"}, {"@type": "Offer", "name": "Checkout upgrade to v100", "priceCurrency": "USD", "price": "490"}, {"@type": "Offer", "name": "Upgrade with webhooks and mobile app", "priceCurrency": "USD", "price": "890"}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ASAMENTIS", "item": "https://asamentis.com/"}, {"@type": "ListItem", "position": 2, "name": "MPGS checkout upgrade", "item": "https://asamentis.com/mpgs-checkout-upgrade/"}]}]
+    </script>
+    <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "url": "https://asamentis.com/mpgs-checkout-upgrade/#faq",
+ "inLanguage": "en",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What exactly is being switched off?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Mastercard's Gateway announcements say: API versions v48, v47, v43, v40, v38, v37, and v35 and earlier are decommissioned on 31 March 2027, and merchants using them must migrate to version 100 before that date. Separately, legacy Hosted Checkout version 62 and earlier is being switched off \"in the coming months\" (October 2026 announcement); an August 2026 entry had set 1 October 2026 for it."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "We are already on version 100. Are we safe?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Not always. In October 2026 Mastercard also announced two changes that apply to every API version, including 100: Hosted Session no longer creates a session automatically (the server must call Create Session first and pass the ID to configure()), and session IDs may contain special characters and be 31 to 35 characters long. Code that relied on either needs a change."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do you need access to card data?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. The payer types card details into Mastercard's own payment page or hosted fields. I work with the merchant's test credentials from their bank (their Merchant Administration test profile) and never see, store or handle card numbers."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How long does an upgrade take?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Usually within 5 business days once the merchant's test credentials and code access are ready. Timing mostly depends on the bank issuing test credentials."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "We are a web agency. Can you work under our name?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. You keep the client relationship. I deliver the code and test notes to you, white-label, and you ship it. The price to you is the same fixed price; you bill your client as you see fit."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Which stacks?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "PHP (Laravel, plain PHP, OpenCart, Magento 2) and Node.js/TypeScript, plus Flutter or React Native for the mobile app part. WooCommerce stores already have free v100 plugins, so those usually do not need this service."
+   }
+  }
+ ]
+}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Geist:wght@300;400;500&family=Geist+Mono:wght@400&display=swap" />
+    <link rel="stylesheet" href="/site.css" />
+    <link rel="stylesheet" href="/article.css" />
+    <link rel="stylesheet" href="/nav.css?v=1" />
+    <link rel="stylesheet" href="/mpgs-checkout-upgrade/check.css?v=1" />
+    <style>.x-prose code,.x-lede code{font-family:"Geist Mono",ui-monospace,monospace;font-size:.86em;padding:.08em .34em;border:1px solid rgba(214,189,138,.28);border-radius:4px;color:#e8d9b8;overflow-wrap:anywhere}</style>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false">
+      <symbol id="x-monogram" viewBox="0 0 32 32">
+        <rect x="0.5" y="0.5" width="31" height="31" rx="6.5" fill="none" stroke="currentColor" stroke-opacity="0.4" />
+        <g fill="none" stroke="currentColor" stroke-linecap="square">
+          <path d="M16 6.5 10.3 24.5" stroke-width="1" />
+          <path d="M16 6.5 22.2 24.5" stroke-width="2.6" />
+          <path d="M12.4 18.2h7.6M8.4 24.8h4.2M19.8 24.8h5" stroke-width="1" />
+        </g>
+      </symbol>
+    </svg>
+    <a class="x-skip" href="#main">Skip to content</a>
+    <div class="page" id="top">
+      <header class="x-top is-solid" id="x-top">
+        <a class="x-brand" href="/" aria-label="ASAMENTIS home">
+          <svg class="x-mono" aria-hidden="true" focusable="false"><use href="#x-monogram" /></svg>
+          <span class="x-mark" lang="en" aria-hidden="true">Asamentis</span>
+        </a>
+        <div class="x-top__end">
+          <nav class="x-nav" aria-label="Primary">
+            <a href="/#services">Services</a>
+            <a href="#contact">Contact</a>
+          </nav>
+          <div class="x-lang" role="group" aria-label="Language">
+            <a class="x-lang__btn" href="#top" lang="en" aria-label="English" aria-current="true">EN</a>
+          </div>
+        </div>
+      </header>
+      <main class="main" id="main">
+
+        <section class="x-svc-hero">
+          <div class="x-wrap">
+            <p class="x-crumbs"><a href="/">Asamentis</a> &nbsp;/&nbsp; <a href="/#services">Services</a> &nbsp;/&nbsp; MPGS checkout upgrade</p>
+            <p class="x-kicker" style="margin-top:18px">For web agencies &amp; merchants on Mastercard Gateway</p>
+            <h1>Old bank checkout pages are being <em>switched off.</em></h1>
+            <p class="x-lede">Many Gulf banks run their card payment page on Mastercard Gateway (MPGS). Mastercard is switching off Hosted Checkout version 62 and earlier in the coming months, and decommissions API version 48 and earlier on 31 March 2027. A checkout still on those versions stops working when they are switched off. I upgrade the checkout to version 100, tested on the bank&rsquo;s test environment, for a fixed price, in writing, white-label for agencies.</p>
+            <dl class="x-facts">
+              <div><dt>Checkout check</dt><dd>Free</dd></div>
+              <div><dt>Upgrade to v100</dt><dd>$490</dd></div>
+              <div><dt>+ webhooks &amp; app</dt><dd>$890</dd></div>
+            </dl>
+            <div class="x-actions">
+              <a class="x-btn" href="#check">Check a checkout now</a>
+              <a class="x-cta-link" href="mailto:hello@asamentis.com?subject=MPGS%20checkout%20upgrade">Ask for an upgrade <span class="x-arrow" aria-hidden="true">&nbsp;→</span></a>
+            </div>
+          </div>
+        </section>
+
+        <section class="x-sec" id="check">
+          <div class="x-wrap x-prose">
+            <p class="x-label"><span>I</span> Free check</p>
+            <h2 style="margin-top:22px">Which version does <em>this checkout use?</em></h2>
+            <p>The version sits in the payment script the page loads, for example <code>/checkout/version/57/checkout.js</code>. Enter the shop&rsquo;s payment page, or paste its page source. The check reads only public HTML and scripts.</p>
+            <div class="mc" id="mc">
+              <div class="mc-tabs" role="tablist" aria-label="Check method">
+                <button type="button" class="mc-tab" id="mc-tab-url" role="tab" aria-selected="true" aria-controls="mc-pane-url">Page address</button>
+                <button type="button" class="mc-tab" id="mc-tab-src" role="tab" aria-selected="false" aria-controls="mc-pane-src">Paste page source</button>
+              </div>
+              <div id="mc-pane-url" role="tabpanel" aria-labelledby="mc-tab-url">
+                <form id="mc-form-url" novalidate>
+                  <label for="mc-url">Shop or payment page URL</label>
+                  <div class="mc-row"><input id="mc-url" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://shop.example.com/checkout" required /><button class="mc-go" id="mc-go-url" type="submit">Check</button></div>
+                  <p class="mc-hint">Our server reads the page once (and up to 8 of its own script files) and stores nothing.</p>
+                </form>
+              </div>
+              <div id="mc-pane-src" role="tabpanel" aria-labelledby="mc-tab-src" hidden>
+                <form id="mc-form-src">
+                  <label for="mc-src">Page source (View Source on the payment step)</label>
+                  <textarea id="mc-src" spellcheck="false" placeholder="&lt;script src=&quot;https://yourbank.gateway.mastercard.com/checkout/version/57/checkout.js&quot;&gt;&lt;/script&gt;"></textarea>
+                  <div class="mc-row" style="margin-top:10px"><button class="mc-go" type="submit">Check in my browser</button></div>
+                  <p class="mc-hint">Runs entirely in your browser. Nothing is uploaded.</p>
+                </form>
+              </div>
+              <div class="mc-out" id="mc-out" aria-live="polite"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="x-sec" id="what-breaks">
+          <div class="x-wrap x-prose">
+            <p class="x-label"><span>II</span> What changes</p>
+            <h2 style="margin-top:22px">Four changes, <em>in Mastercard&rsquo;s words.</em></h2>
+            <ul>
+              <li><strong>API v48 and earlier: 31 March 2027.</strong> Mastercard will decommission API versions v48, v47, v43, v40, v38, v37, and v35 and earlier on 31 March 2027. Merchants on these versions must migrate to version 100 before that date.</li>
+              <li><strong>Hosted Checkout v62 and earlier.</strong> Mastercard is switching off legacy Hosted Checkout, version 62 and earlier, &ldquo;in the coming months&rdquo;, and these merchants must upgrade to Hosted Checkout version 100. The pop-up Lightbox mode only exists up to version 62; version 100 offers an Embedded page, a Payment page, or a modal built on the Embedded page.</li>
+              <li><strong>No more automatic sessions (all versions, including 100).</strong> Hosted Session no longer creates a session when the page calls <code>configure()</code> without one. The merchant&rsquo;s server must create the session with the Create Session API and pass its ID.</li>
+              <li><strong>New session ID format (all versions).</strong> Session IDs may contain special characters and be 31 to 35 characters long. Code that checks their format, prefix or length must accept this and use the ID exactly as returned.</li>
+            </ul>
+            <p class="x-sources">Source: Mastercard Developers, <a href="https://developer.mastercard.com/mastercard-gateway/documentation/announcements/" target="_blank" rel="noopener">Mastercard Gateway announcements</a> (August and October 2026 entries) and <a href="https://developer.mastercard.com/mastercard-gateway/documentation/build/hosted-checkout/integrate-hosted-checkout/implementing-the-hosted-payment-page/" target="_blank" rel="noopener">Implement a Hosted Payment Page</a>. Read 1 January 2027.</p>
+          </div>
+        </section>
+
+        <section class="x-sec" id="pricing">
+          <div class="x-wrap x-prose">
+            <p class="x-label"><span>III</span> Pricing</p>
+            <h2 style="margin-top:22px">Fixed prices, <em>no calls needed.</em></h2>
+            <div class="x-table-wrap">
+              <table class="x-table">
+                <thead><tr><th>Option</th><th>Price</th><th>What you get</th></tr></thead>
+                <tbody>
+                  <tr><td>Checkout check</td><td>Free</td><td>Which gateway host, version and mode the checkout uses, which of the four changes apply, and a short written note on what has to change.</td></tr>
+                  <tr><td>Checkout upgrade to v100</td><td>$490</td><td>One web checkout moved to Hosted Checkout version 100 (Embedded or Payment page, or a modal in place of the old Lightbox), server-side session creation, payment result check, and refund call. Payment, declined-card, cancel and refund paths tested on the bank&rsquo;s test profile, with written test notes.</td></tr>
+                  <tr><td>Upgrade + webhooks &amp; mobile app</td><td>$890</td><td>Everything above, plus webhook notifications verified with the notification secret, and the same session flow in the shop&rsquo;s mobile app (Flutter or React Native).</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="x-sources">Prices in US dollars per checkout. 50% upfront, 50% on delivery, by invoice. All work is written and remote. A checkout that needs much more than a version upgrade gets a fixed quote before any work starts.</p>
+          </div>
+        </section>
+
+        <section class="x-sec" id="how">
+          <div class="x-wrap x-prose">
+            <p class="x-label"><span>IV</span> How it works</p>
+            <h2 style="margin-top:22px">Three steps, <em>all in writing.</em></h2>
+            <ol>
+              <li><strong>Check.</strong> Send the shop&rsquo;s URL, or run the free check above. You get a written note on what applies.</li>
+              <li><strong>Test credentials.</strong> The merchant asks its bank for a test (MTF) profile if it does not have one, and you share code access. Card data never passes through me.</li>
+              <li><strong>Upgrade.</strong> Code changes delivered as a pull request or patch, tested on the test profile, with notes for the switch to live.</li>
+            </ol>
+          </div>
+        </section>
+
+        <section class="x-sec" id="agencies">
+          <div class="x-wrap x-prose">
+            <p class="x-label"><span>V</span> For agencies</p>
+            <h2 style="margin-top:22px">Your clients&rsquo; checkouts, <em>upgraded under your name.</em></h2>
+            <p>If you built shops or apps that take cards through a bank&rsquo;s Mastercard Gateway, each of them needs this check before 31 March 2027. I do the upgrades white-label: you send the code and the test profile, you ship the result, and your client deals only with you. Write with the number of shops and their stacks for a schedule.</p>
+          </div>
+        </section>
+
+        <section class="x-sec" id="faq">
+          <div class="x-wrap x-prose x-faq">
+            <p class="x-label"><span>VI</span> Questions</p>
+            <h2 style="margin-top:22px;margin-bottom:24px">Common <em>questions.</em></h2>
+            <details><summary>What exactly is being switched off?</summary><p>Mastercard&#x27;s Gateway announcements say: API versions v48, v47, v43, v40, v38, v37, and v35 and earlier are decommissioned on 31 March 2027, and merchants using them must migrate to version 100 before that date. Separately, legacy Hosted Checkout version 62 and earlier is being switched off &quot;in the coming months&quot; (October 2026 announcement); an August 2026 entry had set 1 October 2026 for it.</p></details>
+            <details><summary>We are already on version 100. Are we safe?</summary><p>Not always. In October 2026 Mastercard also announced two changes that apply to every API version, including 100: Hosted Session no longer creates a session automatically (the server must call Create Session first and pass the ID to configure()), and session IDs may contain special characters and be 31 to 35 characters long. Code that relied on either needs a change.</p></details>
+            <details><summary>Do you need access to card data?</summary><p>No. The payer types card details into Mastercard&#x27;s own payment page or hosted fields. I work with the merchant&#x27;s test credentials from their bank (their Merchant Administration test profile) and never see, store or handle card numbers.</p></details>
+            <details><summary>How long does an upgrade take?</summary><p>Usually within 5 business days once the merchant&#x27;s test credentials and code access are ready. Timing mostly depends on the bank issuing test credentials.</p></details>
+            <details><summary>We are a web agency. Can you work under our name?</summary><p>Yes. You keep the client relationship. I deliver the code and test notes to you, white-label, and you ship it. The price to you is the same fixed price; you bill your client as you see fit.</p></details>
+            <details><summary>Which stacks?</summary><p>PHP (Laravel, plain PHP, OpenCart, Magento 2) and Node.js/TypeScript, plus Flutter or React Native for the mobile app part. WooCommerce stores already have free v100 plugins, so those usually do not need this service.</p></details>
+          </div>
+        </section>
+
+        <section class="x-sec" id="related">
+          <div class="x-wrap x-prose">
+            <p class="x-label"><span>VII</span> Also from ASAMENTIS</p>
+            <ul class="x-related">
+              <li><a href="/e-invoice-readiness-check/">Free Gulf e-invoice readiness check <span>Tool&nbsp;→</span></a></li>
+              <li><a href="/zatca-phase-2-wave-25-integration/">ZATCA Phase 2 connector <span>Service&nbsp;→</span></a></li>
+              <li><a href="/#services">All ASAMENTIS services <span>Home&nbsp;→</span></a></li>
+            </ul>
+            <p class="x-sources" style="margin-top:18px">Mastercard is a trademark of Mastercard International Incorporated. ASAMENTIS is an independent developer and is not affiliated with or endorsed by Mastercard or any bank.</p>
+          </div>
+        </section>
+
+        <section class="x-contact" id="contact">
+          <div class="x-wrap">
+            <p class="x-label"><span>VIII</span> Start</p>
+            <h2 class="x-h2">Send the shop&rsquo;s URL. <em>Get a written check.</em></h2>
+            <a class="x-email" href="mailto:hello@asamentis.com?subject=MPGS%20checkout%20upgrade">hello@asamentis.com</a>
+            <p class="x-place">Check free · Upgrade to v100 $490 · With webhooks &amp; app $890</p>
+          </div>
+        </section>
+
+      </main>
+      <footer class="x-foot">
+        <div class="x-wrap">
+          <div class="x-foot__top">
+            <div class="x-foot__brand">
+              <svg class="x-mono" aria-hidden="true" focusable="false"><use href="#x-monogram" /></svg>
+              <p class="x-mark" lang="en">Asamentis</p>
+              <p class="x-foot__line">Software, engineered with intent.</p>
+            </div>
+            <nav aria-label="Footer">
+              <a href="/">Home</a>
+              <a href="/#services">Services</a>
+              <a href="/whatsapp-ai-front-desk/">WhatsApp front desk</a>
+              <a href="/whatsapp-username-fix/">WhatsApp username fix</a>
+              <a href="/mpgs-checkout-upgrade/">MPGS checkout upgrade</a>
+              <a href="/e-invoice-readiness-check/">E-invoice check</a>
+              <a href="/zatca-phase-2-wave-25-integration/">ZATCA Phase 2 connector</a>
+              <a href="/uae-e-invoicing-readiness-check/">UAE e-invoicing review</a>
+              <a href="/eu-ai-act-article-50-marking/">AI Act Art. 50 marking</a>
+              <a href="/tr/whatsapp-yapay-zeka-on-buro/" lang="tr">Türkçe</a>
+              <a href="#contact">Contact</a>
+            </nav>
+          </div>
+          <div class="x-foot__base">
+            <div class="x-foot__legal">
+              <p class="x-legal">© 2026 ASAMENTIS · ASAMENTIS is a trade name of Sarvin Behyad Şahıs İşletmesi, Ankara, Türkiye. Software services only; no medical, legal or financial advice.</p>
+              <p class="x-credit">Designed &amp; engineered in-house by <a href="https://sarvinbehyad.com" target="_blank" rel="noopener">Sarvin Behyad</a></p>
+            </div>
+            <div class="x-foot__end">
+              <a class="x-foot__mail" href="mailto:hello@asamentis.com">hello@asamentis.com</a>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+    <script src="/mpgs-checkout-upgrade/detect.js?v=1"></script>
+    <script src="/mpgs-checkout-upgrade/check.js?v=1"></script>
+  </body>
+</html>
