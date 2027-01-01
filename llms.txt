@@ -1,0 +1,25 @@
+# ASAMENTIS
+
+> ASAMENTIS is a boutique software house in Ankara, Türkiye, serving clients worldwide, founded by senior full-stack engineer Sarvin Behyad (https://sarvinbehyad.com). It designs, builds and rescues business software: custom platforms, AI and WhatsApp automation, and e-invoicing and compliance integrations. Every service is scoped and priced in writing before work starts, and communication is written and asynchronous, in English and Turkish.
+
+Contact: hello@asamentis.com
+
+## Services
+
+- [WhatsApp AI front desk](https://asamentis.com/whatsapp-ai-front-desk/): for clinics, salons and agencies. An assistant on the business's own WhatsApp Business number that answers common questions at any hour from facts the business approves, takes enquiries and booking requests, and hands everything else to the team. 30-day pilot $390; monthly plans from $150/month (answers only) and from $300/month (with booking). Turkish page: https://asamentis.com/tr/whatsapp-yapay-zeka-on-buro/
+- [E-invoice readiness check](https://asamentis.com/e-invoice-readiness-check/): free tool that runs in the browser. Checks one sample invoice (UBL 2.1 XML or JSON) against key mandatory fields for Saudi ZATCA Phase 2, UAE PINT AE and Slovakia eFaktura (Peppol BIS 3.0), with the official rule reference for every finding. Nothing is uploaded. A basic check, not a certification.
+- [UAE e-invoicing readiness review](https://asamentis.com/uae-e-invoicing-readiness-check/): for accounting and tax advisory firms. A written review of a client's real accounting export and invoices against UAE PINT AE, with a fix plan. Fixed fee $290 per client, delivered in 3 business days; connector work, if needed, from $950.
+- [ZATCA Phase 2 (Wave 25) integration](https://asamentis.com/zatca-phase-2-wave-25-integration/): for accountants with Saudi clients in Wave 25. White-label connection of a client's invoicing to ZATCA Fatoora. From $950, about 3 weeks from kickoff.
+- [EU AI Act Article 50 marking](https://asamentis.com/eu-ai-act-article-50-marking/): for AI-compliance consultants and AI products. Builds the AI-interaction notice and machine-readable marking of generated content into one AI product, with tests. Fixed price €1,290 per product, 10 business days; partner rate -20% for consultants. Not a compliance certification.
+
+## Selected work
+
+- [ClinicOS](https://tryclinicos.com): WhatsApp-first operations platform for dental clinics
+- [shipguard](https://sarvinbehyad.com/work/shipguard/): open-source security scanner for Supabase, Firebase and Next.js apps
+- [ClausePilot](https://clausepilot-pearl.vercel.app): contract intelligence with risk scoring
+
+## Optional
+
+- [Founder: Sarvin Behyad](https://sarvinbehyad.com/): profile, work and tested source code kits (https://sarvinbehyad.com/kits/)
+- [Live demo: WhatsApp front desk](https://whatsapp-front-desk-sigma.vercel.app)
+- [Live demo: AI Act Article 50 marking](https://art50-marking-demo.vercel.app/)
