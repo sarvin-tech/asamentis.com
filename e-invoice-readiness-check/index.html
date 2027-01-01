@@ -50,6 +50,64 @@
   }
 ]
     </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "url": "https://asamentis.com/e-invoice-readiness-check/#faq",
+  "inLanguage": "en",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is my invoice sent anywhere?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The page loads its rules once and then runs entirely in your browser. It makes no network requests with your data and stores nothing, which is enforced by the page’s content security policy. You can disconnect from the internet after the page has loaded and the check still works."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I paste real customer data?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You can, because nothing leaves your device, but a test or anonymised invoice from the same system gives the same structural result."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "The check passed. Are we compliant?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not necessarily. A pass covers the selected fields in this one document. Compliance depends on the full rule sets, the cryptographic stamp, the invoice chain, onboarding and the way the system behaves across all document types."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does a field show as not applicable?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Some requirements depend on the document type or transaction flags, for example the supply date on a ZATCA standard tax invoice or the payment due date on a UAE credit note. The finding explains the condition."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the check work for Slovak eFaktúra?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Choose “eFaktura, Peppol BIS 3.0 (Slovakia)” or let the page detect it from the 0245 electronic address. It covers the fields listed in the Slovakia section. It does not replace the postman’s own validation before sending."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can the review be done without a call?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Everything is handled in writing by email, which also leaves a clear record of what was checked."
+      }
+    }
+  ]
+}
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Geist:wght@300;400;500&family=Geist+Mono:wght@400&display=swap" />
